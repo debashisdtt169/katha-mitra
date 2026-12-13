@@ -1,0 +1,543 @@
+{
+ "id": "prokaryotic-cells",
+ "title": "The Tiny Animals of Delft",
+ "titleEm": "Tiny",
+ "kicker": "NCERT Class 11 · Chapter 8 · Cell: The Unit of Life",
+ "pitch": "From Leeuwenhoek's 'animalcules' in 1676 to the bacterium itself: a cell with no nucleus, a 70S ribosome and a loop of DNA, living a whole life in a few micrometres.",
+ "class": 11,
+ "chapter": 8,
+ "mood": "wonder",
+ "scenes": [
+  {
+   "hud": "1676",
+   "loc": "Delft · Antonie van Leeuwenhoek",
+   "world": "study",
+   "actors": [
+    {
+     "id": "lw",
+     "type": "person",
+     "at": "left",
+     "params": {
+      "name": "Antonie van Leeuwenhoek",
+      "years": "1632–1723",
+      "role": "First to see living microbes",
+      "hair": "long",
+      "outfit": "coat"
+     }
+    },
+    {
+     "id": "lens",
+     "type": "microscope",
+     "at": "right",
+     "params": {
+      "style": "leeuwenhoek",
+      "glow": 1
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "az": 15,
+    "el": 10,
+    "speed": 0.4
+   },
+   "beats": [
+    {
+     "h": "A Dutch cloth merchant ground a lens smaller than a pea.",
+     "p": "Antonie van Leeuwenhoek made tiny single-lens microscopes and looked at everything he could find."
+    },
+    {
+     "h": "In a drop of water, he saw things alive and moving.",
+     "p": "He called them 'animalcules'. Later he also drew them from scrapings of his own teeth. These were the first bacteria ever seen.",
+     "do": [
+      {
+       "a": "glow",
+       "on": "lens"
+      },
+      {
+       "a": "sfx",
+       "v": "sparkle"
+      }
+     ]
+    },
+    {
+     "h": "Today we call them prokaryotes.",
+     "p": "Bacteria, blue-green algae (cyanobacteria), mycoplasma and PPLO are all prokaryotic cells.",
+     "do": [
+      {
+       "a": "burst",
+       "color": "gold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "Four shapes",
+   "loc": "Bacillus · Coccus · Vibrio · Spirillum",
+   "world": "pond",
+   "actors": [
+    {
+     "id": "rod",
+     "type": "bacterium",
+     "at": "left",
+     "params": {
+      "shape": "rod",
+      "cut": 0,
+      "swim": 1
+     }
+    },
+    {
+     "id": "sph",
+     "type": "bacterium",
+     "at": "right",
+     "params": {
+      "shape": "coccus",
+      "cut": 0,
+      "swim": 1,
+      "color": "#ffb86b"
+     }
+    }
+   ],
+   "shot": {
+    "type": "front",
+    "az": 0,
+    "el": 8,
+    "dist": 1.2
+   },
+   "beats": [
+    {
+     "h": "Bacteria come in four main shapes.",
+     "p": "Rod-like bacillus, spherical coccus, comma-shaped vibrio and spiral spirillum.",
+     "do": [
+      {
+       "a": "label",
+       "on": "rod",
+       "text": "Bacillus (rod)"
+      },
+      {
+       "a": "label",
+       "on": "sph",
+       "text": "Coccus (sphere)"
+      }
+     ]
+    },
+    {
+     "h": "Small in size, huge in number.",
+     "p": "Bacteria are generally about 3 to 5 µm long. They are the most abundant cells on Earth, living in soil, water, air and inside other organisms.",
+     "do": [
+      {
+       "a": "pulse",
+       "on": "rod"
+      },
+      {
+       "a": "pulse",
+       "on": "sph"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "Inside a bacterium",
+   "loc": "No nucleus, no membrane-bound organelles",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "b",
+     "type": "bacterium",
+     "at": "center",
+     "size": 1.2,
+     "params": {
+      "shape": "rod",
+      "cut": 0.5,
+      "swim": 0.5
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "on": "b",
+    "az": 10,
+    "el": 10,
+    "speed": 0.4
+   },
+   "beats": [
+    {
+     "h": "The genetic material is not enclosed in a nuclear membrane.",
+     "p": "It lies in an area called the nucleoid. This is the meaning of 'prokaryote': before the nucleus.",
+     "do": [
+      {
+       "a": "label",
+       "on": "b.nucleoid",
+       "text": "Nucleoid (naked DNA)"
+      },
+      {
+       "a": "glow",
+       "on": "b.nucleoid"
+      }
+     ]
+    },
+    {
+     "h": "Many bacteria carry extra small circles of DNA.",
+     "p": "These plasmids give unique features such as resistance to antibiotics. Plasmids are used in genetic engineering.",
+     "do": [
+      {
+       "a": "label",
+       "on": "b.plasmids",
+       "text": "Plasmids"
+      },
+      {
+       "a": "glow",
+       "on": "b.plasmids"
+      }
+     ]
+    },
+    {
+     "h": "The only organelle they have is the ribosome.",
+     "p": "Prokaryotic ribosomes are 70S, made of a 50S and a 30S subunit. Proteins are made here, often as polysomes on mRNA.",
+     "do": [
+      {
+       "a": "label",
+       "on": "b.ribosomes",
+       "text": "70S ribosomes"
+      },
+      {
+       "a": "glow",
+       "on": "b.ribosomes"
+      }
+     ]
+    }
+   ],
+   "interact": {
+    "type": "explore",
+    "on": "b",
+    "hint": "Tap a part of the bacterium"
+   }
+  },
+  {
+   "hud": "Cell envelope",
+   "loc": "Glycocalyx · Cell wall · Plasma membrane",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "b",
+     "type": "bacterium",
+     "at": "left",
+     "size": 1.1,
+     "params": {
+      "shape": "rod",
+      "cut": 0.4,
+      "swim": 0.5
+     }
+    },
+    {
+     "id": "m",
+     "type": "membrane",
+     "at": "right",
+     "params": {
+      "transport": "channel",
+      "flow": 1
+     }
+    }
+   ],
+   "shot": {
+    "type": "front",
+    "az": 0,
+    "el": 8,
+    "dist": 1.3
+   },
+   "beats": [
+    {
+     "h": "Most bacteria wear a three-layered coat.",
+     "p": "The cell envelope has the outer glycocalyx, then the cell wall, then the plasma membrane. Each layer has its own job, but together they act as one protective unit.",
+     "do": [
+      {
+       "a": "label",
+       "on": "b.capsule",
+       "text": "Glycocalyx"
+      },
+      {
+       "a": "label",
+       "on": "b.cell_wall",
+       "text": "Cell wall"
+      },
+      {
+       "a": "label",
+       "on": "b.membrane",
+       "text": "Plasma membrane"
+      }
+     ]
+    },
+    {
+     "h": "The cell wall gives shape and strength.",
+     "p": "It stops the cell from bursting or collapsing. Gram stain splits bacteria in two: Gram positive take up the stain, Gram negative do not.",
+     "do": [
+      {
+       "a": "glow",
+       "on": "b.cell_wall"
+      }
+     ]
+    },
+    {
+     "h": "The plasma membrane is a selectively permeable fluid mosaic.",
+     "p": "It is structurally like the eukaryotic membrane. In some bacteria it folds inward as mesosomes, which increase surface area, help in cell wall formation, DNA replication and respiration.",
+     "do": [
+      {
+       "a": "glow",
+       "on": "m.channel"
+      },
+      {
+       "a": "label",
+       "on": "m.bilayer",
+       "text": "Plasma membrane"
+      }
+     ]
+    }
+   ],
+   "interact": {
+    "type": "toggle",
+    "on": "b",
+    "p": "cut",
+    "a": 0,
+    "b": 0.9,
+    "left": "Whole cell",
+    "right": "Cut open"
+   }
+  },
+  {
+   "hud": "Moving and clinging",
+   "loc": "Flagella · Pili · Fimbriae",
+   "world": "pond",
+   "actors": [
+    {
+     "id": "b",
+     "type": "bacterium",
+     "at": "center",
+     "size": 1.2,
+     "params": {
+      "shape": "rod",
+      "cut": 0,
+      "swim": 2
+     }
+    }
+   ],
+   "shot": {
+    "type": "track",
+    "on": "b",
+    "az": 20,
+    "el": 8,
+    "dist": 1
+   },
+   "beats": [
+    {
+     "h": "A motile bacterium swims with a flagellum.",
+     "p": "The flagellum has three parts: filament, hook and basal body. The filament extends outside the cell.",
+     "do": [
+      {
+       "a": "label",
+       "on": "b.flagellum",
+       "text": "Flagellum"
+      },
+      {
+       "a": "glow",
+       "on": "b.flagellum"
+      }
+     ]
+    },
+    {
+     "h": "Pili and fimbriae are not for swimming.",
+     "p": "Pili are long tubular structures made of pilin protein. Fimbriae are small bristle-like fibres that help bacteria attach to rocks in streams and to host tissues.",
+     "do": [
+      {
+       "a": "label",
+       "on": "b.pili",
+       "text": "Pili and fimbriae"
+      },
+      {
+       "a": "glow",
+       "on": "b.pili"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "Smallest of all",
+   "loc": "Mycoplasma · 0.3 µm",
+   "world": "void",
+   "actors": [
+    {
+     "id": "n",
+     "type": "number",
+     "at": "left",
+     "params": {
+      "value": 0,
+      "decimals": 1,
+      "suffix": " µm",
+      "caption": "size of Mycoplasma",
+      "color": "gold"
+     }
+    },
+    {
+     "id": "my",
+     "type": "bacterium",
+     "at": "right",
+     "size": 0.8,
+     "params": {
+      "shape": "coccus",
+      "cut": 0.3,
+      "swim": 0.5,
+      "color": "#ffd166"
+     }
+    }
+   ],
+   "shot": {
+    "type": "front",
+    "az": 0,
+    "el": 6,
+    "dist": 1.3
+   },
+   "beats": [
+    {
+     "h": "Mycoplasmas are the smallest living cells known.",
+     "p": "About 0.3 µm. They completely lack a cell wall, and can survive without oxygen.",
+     "do": [
+      {
+       "a": "to",
+       "on": "n",
+       "params": {
+        "value": 0.3
+       },
+       "dur": 3
+      },
+      {
+       "a": "label",
+       "on": "my",
+       "text": "Mycoplasma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "Binary fission",
+   "loc": "One cell becomes two",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "b",
+     "type": "bacterium",
+     "at": "center",
+     "size": 1.2,
+     "params": {
+      "shape": "rod",
+      "cut": 0.3,
+      "swim": 0.4,
+      "divide": 0
+     }
+    }
+   ],
+   "shot": {
+    "type": "push",
+    "on": "b",
+    "az": 0,
+    "el": 8,
+    "dist": 1
+   },
+   "beats": [
+    {
+     "h": "Bacteria multiply by splitting in two.",
+     "p": "The DNA is copied, the cell elongates, and it pinches into two identical daughter cells. Mesosomes help distribute the DNA.",
+     "do": [
+      {
+       "a": "to",
+       "on": "b",
+       "params": {
+        "divide": 0.6
+       },
+       "dur": 4
+      }
+     ]
+    },
+    {
+     "h": "Drag the slider and watch one cell become two.",
+     "p": "No nucleus means no mitosis here: it is a much simpler process, which is why bacteria can multiply so fast."
+    }
+   ],
+   "interact": {
+    "type": "slider",
+    "on": "b",
+    "p": "divide",
+    "from": 0,
+    "to": 1,
+    "left": "One cell",
+    "right": "Two cells"
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which of the following is found in a prokaryotic cell?",
+   "options": [
+    "Membrane-bound nucleus",
+    "70S ribosomes",
+    "Mitochondria",
+    "Endoplasmic reticulum"
+   ],
+   "answer": 1,
+   "why": "Prokaryotes have 70S ribosomes (50S + 30S). They lack a nuclear membrane and membrane-bound organelles."
+  },
+  {
+   "q": "Which statements are correct?",
+   "statements": [
+    "Mycoplasma lacks a cell wall.",
+    "Prokaryotic ribosomes are 70S.",
+    "Prokaryotes have a membrane-bound nucleus.",
+    "Gram negative bacteria take up the Gram stain."
+   ],
+   "options": [
+    "A and B only",
+    "B and C only",
+    "A, C and D only",
+    "A, B and D only"
+   ],
+   "answer": 0,
+   "why": "Prokaryotes have no nuclear membrane, and Gram negative bacteria do not take up the Gram stain."
+  },
+  {
+   "q": "Match the structure with its function or feature.",
+   "left": [
+    "A. Plasmid",
+    "B. Mesosome",
+    "C. Fimbriae",
+    "D. Nucleoid"
+   ],
+   "right": [
+    "I. Helps attachment to rocks or host tissues",
+    "II. Gives antibiotic resistance",
+    "III. Infolding of plasma membrane",
+    "IV. Region with genetic DNA, no envelope"
+   ],
+   "options": [
+    "A-I, B-II, C-III, D-IV",
+    "A-II, B-III, C-I, D-IV",
+    "A-III, B-I, C-IV, D-II",
+    "A-IV, B-II, C-I, D-III"
+   ],
+   "answer": 1,
+   "why": "Plasmids give resistance, mesosomes are membrane infoldings, fimbriae help attachment, and the nucleoid holds the DNA."
+  },
+  {
+   "assertion": "Mesosomes increase the surface area of the plasma membrane in bacteria.",
+   "reason": "Mesosomes are infoldings of the cell membrane.",
+   "answer": 0,
+   "why": "Both are true. Because mesosomes are infoldings of the membrane, they add surface area and enzymatic content."
+  }
+ ],
+ "sources": [
+  "NCERT Biology Class 11, Ch 8: Cell: The Unit of Life"
+ ],
+ "topic": "Prokaryotic cells",
+ "created": "2026-12-11T09:27"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "darwin-evolution",
+  "title": "The Voyage that Changed Biology",
+  "titleEm": "Biology",
+  "kicker": "NCERT Class 12 · Chapter 6 · Evolution",
+  "pitch": "Five years at sea on HMS Beagle, the finches of the Galápagos and a dangerous idea: evolution by natural selection.",
+  "class": 12, "chapter": 6, "mood": "epic",
+  "scenes": [
+    {
+      "hud": "1831", "loc": "Plymouth, England", "world": "ocean",
+      "actors": [{ "id": "ship", "type": "ship", "params": { "name": "HMS Beagle" } }],
+      "shot": { "type": "orbit", "az": 30, "el": 8, "speed": 0.4 },
+      "beats": [
+        { "h": "In December 1831, a 22-year-old boarded HMS Beagle.", "p": "Charles Darwin was the ship's naturalist on a voyage around the world that lasted almost five years." }
+      ]
+    },
+    {
+      "hud": "1831–1836", "loc": "Around the world", "world": "space",
+      "actors": [{ "id": "g", "type": "globe", "params": { "pins": [{ "lat": 50.4, "lon": -4.1, "label": "Plymouth" }, { "lat": -22.9, "lon": -43.2, "label": "Rio de Janeiro" }, { "lat": -0.7, "lon": -90.3, "label": "Galápagos" }, { "lat": -33.9, "lon": 151.2, "label": "Sydney" }, { "lat": -34, "lon": 18.4, "label": "Cape Town" }], "route": 0 } }],
+      "shot": { "type": "orbit", "az": 0, "el": 5, "speed": 0.2 },
+      "beats": [
+        { "h": "He collected fossils, plants and animals on every continent.", "p": "In South America he found giant fossil sloths that looked like living ones.", "do": [{ "a": "to", "on": "g", "params": { "route": 0.4, "focus": 2 }, "dur": 5 }] },
+        { "h": "In 1835 the Beagle reached the Galápagos Islands.", "p": "Each island had its own kinds of finches and tortoises.", "do": [{ "a": "to", "on": "g", "params": { "route": 0.6, "focus": 3 }, "dur": 4 }, { "a": "label", "on": "g.galápagos", "text": "Galápagos" }] }
+      ]
+    },
+    {
+      "hud": "Darwin's finches", "loc": "Adaptive radiation", "world": "garden",
+      "actors": [{ "id": "p", "type": "pathway", "params": { "items": ["Seed-eating ancestor", "Large beak: hard seeds", "Thin beak: insects", "Probing beak: cactus"], "reveal": 0 } }],
+      "shot": { "type": "still", "az": 0, "el": 2 },
+      "beats": [
+        { "h": "From one ancestral finch, many kinds had arisen.", "p": "Each beak suited a different food. This branching from one ancestor is adaptive radiation.", "do": [{ "a": "to", "on": "p", "params": { "reveal": 4 }, "dur": 5 }] }
+      ]
+    },
+    {
+      "hud": "1859", "loc": "On the Origin of Species", "world": "study",
+      "actors": [{ "id": "cd", "type": "person", "at": "left", "params": { "name": "Charles Darwin", "years": "1809–1882", "role": "Natural selection", "beard": true, "hair": "bald" } }, { "id": "bk", "type": "book", "at": "right", "params": { "title": "On the Origin of Species", "year": "1859", "text": "There is grandeur in this view of life… endless forms most beautiful and most wonderful have been, and are being, evolved.", "open": 0 } }],
+      "shot": { "type": "orbit", "az": 10, "el": 8 },
+      "beats": [
+        { "h": "Twenty years later, he published his idea.", "p": "Alfred Russel Wallace had reached the same conclusion in Malaysia, so their work was presented together in 1858.", "do": [{ "a": "to", "on": "bk", "params": { "open": 1 }, "dur": 3 }] },
+        { "h": "Natural selection: variation, struggle, survival of the fittest.", "p": "Individuals vary. More are born than can survive. Those best suited leave more offspring, and their traits spread." }
+      ]
+    },
+    {
+      "hud": "Evidence today", "loc": "Industrial melanism", "world": "garden",
+      "actors": [{ "id": "c", "type": "card", "params": { "kicker": "Natural selection in action", "title": "The peppered moth", "bullets": ["Before 1850: mostly light moths on pale lichen-covered trees", "After industrialisation: soot-dark trunks; dark moths survived better", "Birds picked off the moths they could see"], "accent": "gold", "width": 3 } }],
+      "shot": { "type": "still", "az": 0, "el": 0 },
+      "beats": [{ "h": "In industrial England, the dark moths took over.", "p": "Other living proof: antibiotic-resistant bacteria and DDT-resistant mosquitoes. Selection is happening now." }]
+    }
+  ],
+  "quiz": [
+    { "q": "Darwin's finches of the Galápagos are an example of:", "options": ["Convergent evolution", "Adaptive radiation", "Industrial melanism", "Genetic drift"], "answer": 1, "why": "Many species with different beaks evolved from one ancestral seed-eating finch." },
+    { "q": "Who independently reached the theory of natural selection along with Darwin?", "options": ["Lamarck", "Hugo de Vries", "Alfred Russel Wallace", "Malthus"], "answer": 2, "why": "Wallace, working in the Malay Archipelago, reached the same conclusion." },
+    { "q": "Which are examples of evolution by anthropogenic action?", "statements": ["Industrial melanism in moths", "Antibiotic resistance in bacteria", "Herbicide resistance in weeds", "Adaptive radiation of marsupials in Australia"], "options": ["A, B and C only", "A and D only", "B and D only", "A, B, C and D"], "answer": 0, "why": "Australian marsupial radiation is natural, not caused by human action." }
+  ]
+}

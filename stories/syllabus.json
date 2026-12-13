@@ -1,0 +1,62 @@
+{
+  "note": "NCERT Biology (rationalised, used for NEET 2026). Each topic can be generated as a film; 'film' links a ready-made one.",
+  "classes": [
+    { "class": 11, "units": [
+      { "unit": "Diversity in the Living World", "chapters": [
+        { "n": 1, "title": "The Living World", "topics": ["What is living?", "Diversity and taxonomy", "Binomial nomenclature (Linnaeus)", "Taxonomic categories and hierarchy", "Herbarium, museums and zoos"] },
+        { "n": 2, "title": "Biological Classification", "topics": ["Five kingdom classification (Whittaker)", "Kingdom Monera: bacteria", "Protista", "Fungi", "Viruses, viroids and lichens"] },
+        { "n": 3, "title": "Plant Kingdom", "topics": ["Algae", "Bryophytes", "Pteridophytes", "Gymnosperms", "Angiosperms and alternation of generations"] },
+        { "n": 4, "title": "Animal Kingdom", "topics": ["Basis of classification: symmetry, coelom, germ layers", "Porifera to Annelida", "Arthropoda and Mollusca", "Echinodermata and Hemichordata", "Chordata: fishes to mammals"] }
+      ]},
+      { "unit": "Structural Organisation in Plants and Animals", "chapters": [
+        { "n": 5, "title": "Morphology of Flowering Plants", "topics": ["The root and its modifications", "The stem and its modifications", "The leaf: venation and phyllotaxy", "Inflorescence and the flower", "Fruit and seed"] },
+        { "n": 6, "title": "Anatomy of Flowering Plants", "topics": ["Meristematic and permanent tissues", "Tissue systems", "Dicot and monocot root, stem, leaf", "Secondary growth: vascular cambium"] },
+        { "n": 7, "title": "Structural Organisation in Animals", "topics": ["Animal tissues: epithelial, connective, muscular, neural", "Frog: morphology", "Frog: digestive and circulatory systems", "Frog: nervous and reproductive systems"] }
+      ]},
+      { "unit": "Cell: Structure and Function", "chapters": [
+        { "n": 8, "title": "Cell: The Unit of Life", "film": "cell-unit-of-life", "topics": ["Cell theory: Hooke to Virchow", "Prokaryotic cells", "Plasma membrane: fluid mosaic model", "Endomembrane system: ER, Golgi, lysosomes", "Mitochondria and plastids", "Nucleus and chromosomes"] },
+        { "n": 9, "title": "Biomolecules", "topics": ["Amino acids and proteins", "Carbohydrates and polysaccharides", "Nucleic acids", "Enzymes: lock and key, inhibition", "Factors affecting enzyme activity"] },
+        { "n": 10, "title": "Cell Cycle and Cell Division", "film": "cell-cycle-mitosis", "topics": ["Phases of the cell cycle", "Mitosis step by step", "Meiosis I and II", "Crossing over and significance of meiosis"] }
+      ]},
+      { "unit": "Plant Physiology", "chapters": [
+        { "n": 11, "title": "Photosynthesis in Higher Plants", "film": "photosynthesis", "topics": ["Early experiments: Priestley, Ingenhousz", "Where photosynthesis happens: chloroplast", "Light reaction and photophosphorylation", "Calvin cycle (C3)", "C4 pathway and photorespiration", "Factors affecting photosynthesis"] },
+        { "n": 12, "title": "Respiration in Plants", "topics": ["Glycolysis", "Fermentation", "Krebs cycle", "Electron transport system and ATP", "Respiratory quotient"] },
+        { "n": 13, "title": "Plant Growth and Development", "topics": ["Germination and growth curves", "Auxins and the Darwins' experiment", "Gibberellins, cytokinins, ethylene, ABA", "Differentiation and plasticity"] }
+      ]},
+      { "unit": "Human Physiology", "chapters": [
+        { "n": 14, "title": "Breathing and Exchange of Gases", "film": "breathing", "topics": ["Human respiratory system", "Mechanism of breathing", "Exchange of gases in alveoli", "Transport of O₂ and CO₂", "Oxygen dissociation curve", "Disorders: asthma, emphysema"] },
+        { "n": 15, "title": "Body Fluids and Circulation", "film": "heart-circulation", "topics": ["Blood: plasma and formed elements", "Blood groups and coagulation", "Human heart structure", "Cardiac cycle and ECG", "Double circulation", "Disorders of circulation"] },
+        { "n": 16, "title": "Excretory Products and their Elimination", "topics": ["Human excretory system", "The nephron", "Urine formation", "Counter-current mechanism", "Regulation: ADH, RAAS"] },
+        { "n": 17, "title": "Locomotion and Movement", "topics": ["Types of movement", "Skeletal muscle structure", "Sliding filament theory", "Skeletal system and joints", "Disorders of muscles and bones"] },
+        { "n": 18, "title": "Neural Control and Coordination", "film": "nerve-impulse", "topics": ["Neuron structure", "Generation of the nerve impulse", "Synaptic transmission", "Human brain", "Reflex arc"] },
+        { "n": 19, "title": "Chemical Coordination and Integration", "topics": ["Endocrine glands of the body", "Hypothalamus and pituitary", "Thyroid, adrenal, pancreas", "Mechanism of hormone action"] }
+      ]}
+    ]},
+    { "class": 12, "units": [
+      { "unit": "Reproduction", "chapters": [
+        { "n": 1, "title": "Sexual Reproduction in Flowering Plants", "topics": ["Structure of a flower", "Microsporogenesis and pollen", "Embryo sac", "Pollination", "Double fertilisation", "Seed and fruit; apomixis"] },
+        { "n": 2, "title": "Human Reproduction", "topics": ["Male reproductive system", "Female reproductive system", "Gametogenesis", "Menstrual cycle", "Fertilisation and implantation", "Pregnancy and parturition"] },
+        { "n": 3, "title": "Reproductive Health", "topics": ["Population and birth control", "Contraceptive methods", "STIs", "Infertility and ART: IVF, ZIFT, GIFT"] }
+      ]},
+      { "unit": "Genetics and Evolution", "chapters": [
+        { "n": 4, "title": "Principles of Inheritance and Variation", "film": "mendel-inheritance", "topics": ["Mendel's experiments", "Law of dominance and segregation", "Dihybrid cross and independent assortment", "Incomplete dominance and co-dominance", "Chromosomal theory and linkage", "Sex determination", "Mendelian and chromosomal disorders"] },
+        { "n": 5, "title": "Molecular Basis of Inheritance", "film": "dna-double-helix", "topics": ["DNA structure and packaging", "Search for genetic material: Griffith, Hershey–Chase", "Replication: Meselson–Stahl", "Transcription", "Genetic code and translation", "Lac operon", "Human Genome Project and DNA fingerprinting"] },
+        { "n": 6, "title": "Evolution", "film": "darwin-evolution", "topics": ["Origin of life: Miller–Urey", "Evidences of evolution", "Darwin and natural selection", "Hardy–Weinberg principle", "Adaptive radiation", "Human evolution"] }
+      ]},
+      { "unit": "Biology and Human Welfare", "chapters": [
+        { "n": 7, "title": "Human Health and Disease", "topics": ["Common diseases: malaria, typhoid, pneumonia", "Immunity: innate and acquired", "Antibodies and vaccines", "AIDS and HIV", "Cancer", "Drugs and alcohol abuse"] },
+        { "n": 8, "title": "Microbes in Human Welfare", "topics": ["Microbes in household products", "Antibiotics: Fleming's penicillin", "Sewage treatment", "Biogas", "Biocontrol and biofertilisers"] }
+      ]},
+      { "unit": "Biotechnology", "chapters": [
+        { "n": 9, "title": "Biotechnology: Principles and Processes", "topics": ["Restriction enzymes", "Cloning vectors: pBR322", "PCR", "Gel electrophoresis", "Bioreactors and downstream processing"] },
+        { "n": 10, "title": "Biotechnology and its Applications", "topics": ["Bt cotton", "RNA interference", "Genetically engineered insulin", "Gene therapy (ADA deficiency)", "Transgenic animals; biopiracy"] }
+      ]},
+      { "unit": "Ecology", "chapters": [
+        { "n": 11, "title": "Organisms and Populations", "topics": ["Population attributes", "Growth models: exponential and logistic", "Population interactions"] },
+        { "n": 12, "title": "Ecosystem", "topics": ["Structure and productivity", "Decomposition", "Energy flow and the 10% law", "Ecological pyramids"] },
+        { "n": 13, "title": "Biodiversity and Conservation", "topics": ["Patterns of biodiversity", "Loss of biodiversity: the evil quartet", "In situ and ex situ conservation", "Biodiversity hotspots of India"] }
+      ]}
+    ]}
+  ],
+  "history": ["Hooke and the first cells", "Leeuwenhoek's animalcules", "William Harvey and the circulation of blood", "Darwin's voyage on the Beagle", "Mendel's peas", "Pasteur's swan-neck flasks", "Fleming discovers penicillin", "Watson, Crick and Rosalind Franklin", "Jenner and the first vaccine", "Har Gobind Khorana and the genetic code"]
+}

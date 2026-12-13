@@ -1,0 +1,77 @@
+{
+  "id": "mendel-inheritance",
+  "title": "The Monk and the Peas",
+  "titleEm": "Peas",
+  "kicker": "NCERT Class 12 · Chapter 4 · Principles of Inheritance and Variation",
+  "pitch": "Eight years, thousands of pea plants and a notebook of numbers: how Gregor Mendel discovered the rules of heredity.",
+  "class": 12, "chapter": 4, "mood": "warm",
+  "scenes": [
+    {
+      "hud": "1856", "loc": "St Thomas's Abbey, Brno", "world": "garden",
+      "actors": [
+        { "id": "gm", "type": "person", "at": "left", "params": { "name": "Gregor Mendel", "years": "1822–1884", "role": "Father of genetics", "outfit": "monk", "hair": "short" } },
+        { "id": "pl", "type": "plant", "at": "right", "params": { "grow": 0, "flower": "#b45cff" } }
+      ],
+      "shot": { "type": "orbit", "az": 15, "el": 8 },
+      "beats": [
+        { "h": "In a monastery garden, a monk began counting peas.", "p": "From 1856 to 1863 Gregor Mendel crossed garden peas, Pisum sativum, and kept careful numbers.", "do": [{ "a": "to", "on": "pl", "params": { "grow": 1 }, "dur": 6 }] },
+        { "h": "Peas were a perfect choice.", "p": "They grow fast, self-pollinate, are easy to cross by hand, and show clear contrasting traits." }
+      ]
+    },
+    {
+      "hud": "Seven traits", "loc": "True-breeding lines", "world": "garden",
+      "actors": [
+        { "id": "y", "type": "pea", "at": "left", "params": { "color": "yellow", "shape": "round" } },
+        { "id": "g", "type": "pea", "at": "right", "params": { "color": "green", "shape": "wrinkled" } }
+      ],
+      "shot": { "type": "orbit", "az": 0, "el": 25 },
+      "beats": [
+        { "h": "He chose seven pairs of opposite traits.", "p": "Tall or dwarf stem, round or wrinkled seed, yellow or green seed, violet or white flower, and more.", "do": [{ "a": "label", "on": "y", "text": "Yellow, round" }, { "a": "label", "on": "g", "text": "Green, wrinkled" }] }
+      ]
+    },
+    {
+      "hud": "F₁", "loc": "The first cross", "world": "garden",
+      "actors": [
+        { "id": "tall", "type": "plant", "at": "left", "params": { "tall": true } },
+        { "id": "dwarf", "type": "plant", "at": "right", "params": { "tall": false } }
+      ],
+      "shot": { "type": "orbit", "az": 0, "el": 6 },
+      "beats": [
+        { "h": "He crossed a tall plant with a dwarf one.", "p": "Every single plant in the first generation, F₁, was tall. Dwarfness seemed to vanish.", "do": [{ "a": "label", "on": "tall", "text": "TT" }, { "a": "label", "on": "dwarf", "text": "tt" }] },
+        { "h": "Then he let the F₁ plants self-pollinate.", "p": "In F₂, dwarf plants came back: about one in every four." }
+      ]
+    },
+    {
+      "hud": "F₂", "loc": "Tt × Tt", "world": "garden",
+      "actors": [{ "id": "ps", "type": "punnett", "params": { "p1": "Tt", "p2": "Tt", "reveal": 0, "dom": "lime", "rec": "amber", "title": "3 tall : 1 dwarf" } }],
+      "shot": { "type": "still", "az": 0, "el": 2 },
+      "beats": [
+        { "h": "Each plant carries two factors, and passes on only one.", "p": "That is the law of segregation: alleles separate when gametes form.", "do": [{ "a": "glow", "on": "ps.parent1" }] },
+        { "h": "Phenotype ratio 3 : 1. Genotype ratio 1 : 2 : 1.", "p": "TT, Tt, Tt are tall because T is dominant; only tt is dwarf.", "do": [{ "a": "to", "on": "ps", "params": { "reveal": 1 }, "dur": 4 }] }
+      ],
+      "interact": { "type": "slider", "on": "ps", "p": "reveal", "from": 0, "to": 1, "left": "Gametes", "right": "Offspring" }
+    },
+    {
+      "hud": "Two traits at once", "loc": "Dihybrid cross", "world": "garden",
+      "actors": [{ "id": "dh", "type": "punnett", "params": { "p1": "RrYy", "p2": "RrYy", "reveal": 0, "dom": "gold", "rec": "lime", "title": "9 : 3 : 3 : 1" } }],
+      "shot": { "type": "still", "az": 0, "el": 2 },
+      "beats": [
+        { "h": "With two traits, the genes sorted independently.", "p": "Round-yellow × wrinkled-green gave 9 round yellow, 3 wrinkled yellow, 3 round green, 1 wrinkled green.", "do": [{ "a": "to", "on": "dh", "params": { "reveal": 1 }, "dur": 6 }] }
+      ]
+    },
+    {
+      "hud": "1866 → 1900", "loc": "Forgotten, then found", "world": "study",
+      "actors": [{ "id": "tl", "type": "timeline", "params": { "items": ["1866: Mendel publishes, nobody notices", "1884: Mendel dies", "1900: de Vries, Correns and von Tschermak rediscover his laws"], "progress": 0, "length": 5 } }],
+      "shot": { "type": "still", "az": 0, "el": 3 },
+      "beats": [
+        { "h": "He published in 1866. Almost no one read it.", "p": "Thirty-four years later, three scientists independently rediscovered his laws. Today he is the father of genetics.", "do": [{ "a": "to", "on": "tl", "params": { "progress": 1, "focus": 3 }, "dur": 6 }] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "q": "The phenotypic ratio of a monohybrid F₂ generation is:", "options": ["1 : 2 : 1", "3 : 1", "9 : 3 : 3 : 1", "1 : 1"], "answer": 1, "why": "3 dominant : 1 recessive." },
+    { "q": "A test cross is a cross between an F₁ hybrid and:", "options": ["Homozygous dominant parent", "Homozygous recessive parent", "Another F₁", "Any F₂ plant"], "answer": 1, "why": "Crossing with the homozygous recessive reveals the genotype of the organism." },
+    { "q": "How many kinds of gametes does a plant with genotype RrYy produce?", "options": ["2", "4", "8", "16"], "answer": 1, "why": "RY, Ry, rY and ry: 2ⁿ where n = 2 heterozygous pairs." },
+    { "assertion": "Mendel's law of independent assortment does not apply to linked genes.", "reason": "Linked genes lie close together on the same chromosome.", "answer": 0, "why": "Both true; genes close together on one chromosome tend to be inherited together." }
+  ]
+}

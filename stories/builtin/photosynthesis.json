@@ -1,0 +1,73 @@
+{
+  "id": "photosynthesis",
+  "title": "Catching Sunlight",
+  "titleEm": "Sunlight",
+  "kicker": "NCERT Class 11 · Chapter 11 · Photosynthesis in Higher Plants",
+  "pitch": "From Priestley's candle under a bell jar to the thylakoid: how a leaf turns light, water and air into sugar.",
+  "class": 11, "chapter": 11, "mood": "warm",
+  "scenes": [
+    {
+      "hud": "1770s", "loc": "Joseph Priestley's experiment", "world": "lab",
+      "actors": [
+        { "id": "pr", "type": "person", "at": "left", "params": { "name": "Joseph Priestley", "years": "1733–1804", "role": "Discovered that plants restore air", "hair": "wig" } },
+        { "id": "jar", "type": "flask", "at": "right", "params": { "kind": "jar", "level": 0.1, "liquid": "#5bd65b", "label": "Bell jar + mint" } }
+      ],
+      "shot": { "type": "orbit", "az": 15, "el": 10 },
+      "beats": [
+        { "h": "A candle under a sealed jar soon went out. So did a mouse.", "p": "Priestley guessed the burning had made the air bad." },
+        { "h": "But put a mint plant inside, and the air was restored.", "p": "Plants, he wrote, restore the air that candles and animals spoil. Later we called it oxygen.", "do": [{ "a": "glow", "on": "jar" }] }
+      ]
+    },
+    {
+      "hud": "1779", "loc": "Jan Ingenhousz", "world": "garden",
+      "actors": [{ "id": "sun", "type": "sun", "at": [-2.5, 2, -2] }, { "id": "lf", "type": "leaf", "params": { "light": 0 } }],
+      "shot": { "type": "orbit", "az": 10, "el": 12 },
+      "beats": [
+        { "h": "Ingenhousz showed that only sunlight does it.", "p": "In the dark, a water plant gave no bubbles. In sunlight, its green parts released oxygen.", "do": [{ "a": "to", "on": "lf", "params": { "light": 1 }, "dur": 4 }, { "a": "label", "on": "lf.stomata", "text": "Stomata let gases in and out" }] }
+      ]
+    },
+    {
+      "hud": "The equation", "loc": "What goes in, what comes out", "world": "leaf",
+      "actors": [{ "id": "eq", "type": "pathway", "params": { "items": ["6CO₂ + 12H₂O", "light + chlorophyll", "C₆H₁₂O₆ + 6O₂ + 6H₂O"], "reveal": 0 } }],
+      "shot": { "type": "still", "az": 0, "el": 2 },
+      "beats": [
+        { "h": "Carbon dioxide and water go in. Sugar and oxygen come out.", "p": "Using H₂¹⁸O, Ruben and Kamen proved the oxygen comes from water, not from CO₂.", "do": [{ "a": "to", "on": "eq", "params": { "reveal": 3 }, "dur": 4 }] }
+      ]
+    },
+    {
+      "hud": "Inside the leaf", "loc": "The chloroplast", "world": "leaf",
+      "actors": [{ "id": "ch", "type": "chloroplast", "params": { "cut": 0.7, "light": 0 } }],
+      "shot": { "type": "orbit", "az": 20, "el": 22 },
+      "beats": [
+        { "h": "It all happens inside chloroplasts.", "p": "Stacks of thylakoids, the grana, sit in a fluid called the stroma.", "do": [{ "a": "label", "on": "ch.grana", "text": "Grana" }, { "a": "label", "on": "ch.stroma", "text": "Stroma" }] },
+        { "h": "Light reaction: in the thylakoid membranes.", "p": "Light splits water, releasing O₂, and makes ATP and NADPH.", "do": [{ "a": "to", "on": "ch", "params": { "light": 1.2 }, "dur": 3 }, { "a": "glow", "on": "ch.grana" }] },
+        { "h": "Dark reaction: in the stroma.", "p": "It does not need light directly. It uses that ATP and NADPH to fix CO₂ into sugar.", "do": [{ "a": "glow", "on": "ch.stroma" }] }
+      ],
+      "interact": { "type": "slider", "on": "ch", "p": "light", "from": 0, "to": 1.5, "left": "Dark", "right": "Bright light" }
+    },
+    {
+      "hud": "Calvin cycle", "loc": "Melvin Calvin, 1950s", "world": "leaf",
+      "actors": [{ "id": "cc", "type": "cycle", "params": { "items": ["Carboxylation: CO₂ + RuBP (RuBisCO)", "Two 3-PGA", "Reduction: ATP + NADPH", "G3P → glucose", "Regeneration of RuBP"], "title": "Calvin cycle", "speed": 1 } }],
+      "shot": { "type": "still", "az": 0, "el": 3 },
+      "beats": [
+        { "h": "RuBisCO grabs CO₂ and sticks it to RuBP.", "p": "The first stable product has three carbons, 3-PGA, so these are C3 plants.", "do": [{ "a": "to", "on": "cc", "params": { "step": 1 }, "dur": 0.3 }] },
+        { "h": "Every CO₂ fixed costs 3 ATP and 2 NADPH.", "p": "So making one glucose needs 6 turns: 18 ATP and 12 NADPH.", "do": [{ "a": "to", "on": "cc", "params": { "step": 3 }, "dur": 0.3 }] },
+        { "h": "And the cycle regenerates RuBP to go again.", "p": "RuBisCO is probably the most abundant enzyme on Earth.", "do": [{ "a": "to", "on": "cc", "params": { "step": 5 }, "dur": 0.3 }] }
+      ]
+    },
+    {
+      "hud": "Limits", "loc": "Blackman's law of limiting factors", "world": "leaf",
+      "actors": [{ "id": "g", "type": "graph", "params": { "curve": "saturation", "draw": 0, "marker": -1, "title": "Rate of photosynthesis", "xlabel": "Light intensity", "ylabel": "Rate" } }],
+      "shot": { "type": "still", "az": 0, "el": 2 },
+      "beats": [
+        { "h": "More light, faster photosynthesis, up to a point.", "p": "Then the curve flattens: now CO₂ or temperature is the limiting factor.", "do": [{ "a": "to", "on": "g", "params": { "draw": 1 }, "dur": 4 }, { "a": "to", "on": "g", "params": { "marker": 0.9 }, "dur": 4, "delay": 1 }] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "q": "The oxygen released in photosynthesis comes from:", "options": ["CO₂", "H₂O", "Glucose", "Chlorophyll"], "answer": 1, "why": "Ruben and Kamen's experiment with H₂¹⁸O showed the O₂ comes from water (photolysis)." },
+    { "q": "The first stable product of the Calvin cycle is:", "options": ["Oxaloacetic acid", "3-phosphoglyceric acid", "RuBP", "Malic acid"], "answer": 1, "why": "3-PGA, a 3-carbon compound, so the pathway is called C3." },
+    { "q": "Match the column.", "left": ["Light reaction", "Dark reaction", "RuBisCO", "Grana"], "right": ["Carboxylation of RuBP", "Thylakoid stacks", "Stroma", "Thylakoid membrane"], "options": ["A-IV, B-III, C-I, D-II", "A-III, B-IV, C-I, D-II", "A-IV, B-I, C-III, D-II", "A-II, B-III, C-I, D-IV"], "answer": 0, "why": "Light reaction in the thylakoid membrane, dark reaction in the stroma, RuBisCO carboxylates RuBP, grana are thylakoid stacks." },
+    { "q": "How many ATP and NADPH are needed to make one glucose in the Calvin cycle?", "options": ["12 ATP, 18 NADPH", "18 ATP, 12 NADPH", "6 ATP, 6 NADPH", "30 ATP, 12 NADPH"], "answer": 1, "why": "Each CO₂ needs 3 ATP and 2 NADPH; six CO₂ make one glucose." }
+  ]
+}

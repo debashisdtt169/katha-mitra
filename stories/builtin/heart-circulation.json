@@ -1,0 +1,356 @@
+{
+ "id": "heart-circulation",
+ "title": "The Beating Heart",
+ "titleEm": "Heart",
+ "kicker": "NCERT Class 11 · Chapter 15 · Body Fluids and Circulation",
+ "pitch": "From William Harvey's daring idea in 1628 to the lub-dub of every beat: the four chambers, the valves and the double circulation.",
+ "class": 11,
+ "chapter": 15,
+ "mood": "pulse",
+ "scenes": [
+  {
+   "hud": "1628",
+   "loc": "London · William Harvey",
+   "world": "study",
+   "actors": [
+    {
+     "id": "hv",
+     "type": "person",
+     "at": "left",
+     "params": {
+      "name": "William Harvey",
+      "years": "1578–1657",
+      "role": "Discovered the circulation of blood",
+      "hair": "short",
+      "beard": true
+     }
+    },
+    {
+     "id": "bk",
+     "type": "book",
+     "at": "right",
+     "params": {
+      "title": "De Motu Cordis",
+      "year": "1628",
+      "text": "The blood moves in a circle, continuously; this is the work of the heart, done by its pulse.",
+      "open": 0
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "az": 15,
+    "el": 10
+   },
+   "beats": [
+    {
+     "h": "For 1,400 years, doctors believed the liver made blood fresh every day.",
+     "p": "William Harvey did the arithmetic. The heart pumps far more blood in an hour than the body could ever make."
+    },
+    {
+     "h": "So the same blood must go round and round.",
+     "p": "In 1628 he published it: the blood circulates, driven by the heart.",
+     "do": [
+      {
+       "a": "to",
+       "on": "bk",
+       "params": {
+        "open": 1
+       },
+       "dur": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "The pump",
+   "loc": "Four chambers",
+   "world": "body",
+   "actors": [
+    {
+     "id": "h",
+     "type": "heart",
+     "params": {
+      "rate": 60
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "az": 0,
+    "el": 8,
+    "speed": 0.6
+   },
+   "beats": [
+    {
+     "h": "Your heart is two pumps side by side.",
+     "p": "The right side (blue) handles blood low in oxygen; the left side (red) handles oxygen-rich blood.",
+     "do": [
+      {
+       "a": "label",
+       "on": "h.right_ventricle",
+       "text": "Right ventricle"
+      },
+      {
+       "a": "label",
+       "on": "h.left_ventricle",
+       "text": "Left ventricle"
+      }
+     ]
+    },
+    {
+     "h": "Atria on top receive. Ventricles below pump.",
+     "p": "The left ventricle has the thickest wall: it pushes blood around the whole body.",
+     "do": [
+      {
+       "a": "label",
+       "on": "h.right_atrium",
+       "text": "Right atrium"
+      },
+      {
+       "a": "label",
+       "on": "h.left_atrium",
+       "text": "Left atrium"
+      },
+      {
+       "a": "glow",
+       "on": "h.left_ventricle"
+      }
+     ]
+    },
+    {
+     "h": "Valves make sure blood only goes one way.",
+     "p": "Tricuspid on the right, bicuspid (mitral) on the left, and semilunar valves at the two exits.",
+     "do": [
+      {
+       "a": "label",
+       "on": "h.tricuspid_valve",
+       "text": "Tricuspid"
+      },
+      {
+       "a": "label",
+       "on": "h.bicuspid_valve",
+       "text": "Bicuspid"
+      },
+      {
+       "a": "glow",
+       "on": "h.semilunar_valves"
+      }
+     ]
+    }
+   ],
+   "interact": {
+    "type": "explore",
+    "on": "h",
+    "hint": "Tap a chamber or vessel"
+   }
+  },
+  {
+   "hud": "Double circulation",
+   "loc": "Body → heart → lungs → heart → body",
+   "world": "body",
+   "actors": [
+    {
+     "id": "h",
+     "type": "heart",
+     "params": {
+      "rate": 50,
+      "flow": 1
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "az": 20,
+    "el": 12,
+    "speed": 0.4
+   },
+   "beats": [
+    {
+     "h": "Blood passes through the heart twice on every round trip.",
+     "p": "Pulmonary circulation: right ventricle → lungs → left atrium. Systemic: left ventricle → body → right atrium.",
+     "do": [
+      {
+       "a": "label",
+       "on": "h.pulmonary_artery",
+       "text": "To the lungs"
+      },
+      {
+       "a": "label",
+       "on": "h.aorta",
+       "text": "Aorta: to the body"
+      }
+     ]
+    },
+    {
+     "h": "Oxygenated and deoxygenated blood never mix.",
+     "p": "That is why mammals and birds can be so active and warm-blooded.",
+     "do": [
+      {
+       "a": "label",
+       "on": "h.vena_cava",
+       "text": "Venae cavae"
+      },
+      {
+       "a": "label",
+       "on": "h.pulmonary_veins",
+       "text": "Pulmonary veins"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "Cardiac cycle",
+   "loc": "0.8 seconds",
+   "world": "body",
+   "actors": [
+    {
+     "id": "h",
+     "type": "heart",
+     "params": {
+      "rate": 0,
+      "phase": 0,
+      "flow": 1,
+      "sound": false
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "az": -10,
+    "el": 10,
+    "speed": 0.3
+   },
+   "beats": [
+    {
+     "h": "One heartbeat is a cycle of about 0.8 seconds.",
+     "p": "Atrial systole (0.1 s), ventricular systole (0.3 s), then joint diastole (0.4 s). Scrub through it yourself."
+    },
+    {
+     "h": "The SA node starts every beat.",
+     "p": "This pacemaker in the right atrium fires 70–75 times a minute. The AV node passes the signal down.",
+     "do": [
+      {
+       "a": "glow",
+       "on": "h.sa_node"
+      },
+      {
+       "a": "label",
+       "on": "h.sa_node",
+       "text": "SA node"
+      },
+      {
+       "a": "label",
+       "on": "h.av_node",
+       "text": "AV node"
+      }
+     ]
+    }
+   ],
+   "interact": {
+    "type": "slider",
+    "on": "h",
+    "p": "phase",
+    "from": 0,
+    "to": 0.999,
+    "left": "Atrial systole",
+    "right": "Diastole"
+   }
+  },
+  {
+   "hud": "Lub, dub",
+   "loc": "Stroke volume × heart rate",
+   "world": "body",
+   "actors": [
+    {
+     "id": "n",
+     "type": "number",
+     "at": [
+      0,
+      0.75,
+      0
+     ],
+     "params": {
+      "value": 0,
+      "suffix": " L/min",
+      "decimals": 1,
+      "caption": "cardiac output = 70 mL × 72 beats",
+      "color": "red"
+     }
+    }
+   ],
+   "shot": {
+    "type": "still",
+    "on": "n",
+    "az": 0,
+    "el": 4,
+    "dist": 1.5
+   },
+   "beats": [
+    {
+     "h": "Lub as the AV valves close. Dub as the semilunar valves close.",
+     "p": "Each beat pushes out about 70 mL. Seventy-two times a minute, that is about five litres: all your blood, every minute.",
+     "do": [
+      {
+       "a": "to",
+       "on": "n",
+       "params": {
+        "value": 5.04
+       },
+       "dur": 4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which chamber of the heart has the thickest wall?",
+   "options": [
+    "Right atrium",
+    "Left atrium",
+    "Right ventricle",
+    "Left ventricle"
+   ],
+   "answer": 3,
+   "why": "The left ventricle pumps blood to the whole body, so it has the thickest muscular wall."
+  },
+  {
+   "q": "The 'dub' heart sound is produced by:",
+   "options": [
+    "Closure of AV valves",
+    "Closure of semilunar valves",
+    "Opening of AV valves",
+    "Contraction of atria"
+   ],
+   "answer": 1,
+   "why": "The second sound, dub, is the closure of the semilunar valves at the end of ventricular systole."
+  },
+  {
+   "q": "Which statements are correct?",
+   "statements": [
+    "The SA node is the pacemaker.",
+    "The pulmonary artery carries oxygenated blood.",
+    "Cardiac output is stroke volume × heart rate.",
+    "Joint diastole lasts about 0.4 s."
+   ],
+   "options": [
+    "A, B and C only",
+    "A, C and D only",
+    "B and D only",
+    "A, B, C and D"
+   ],
+   "answer": 1,
+   "why": "The pulmonary artery carries deoxygenated blood to the lungs."
+  },
+  {
+   "assertion": "Human circulation is called double circulation.",
+   "reason": "Blood passes through the heart twice in one complete cycle.",
+   "answer": 0,
+   "why": "Both true, and the reason explains it."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Katha Mitra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%2306080d%27 stroke=%27%23ffd166%27 stroke-width=%274%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%23ffd166%27%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/web/engine/player.css">
+<link rel="stylesheet" href="/web/app.css">
+<script type="importmap">{"imports":{"three":"/web/vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">कथा</span><div><h1>Katha <em>Mitra</em></h1><p>Story films in 3D · NCERT Biology for NEET</p></div></div>
+  <form class="ask" id="ask" autocomplete="off">
+    <input id="topic" type="text" placeholder="Type any topic: Krebs cycle, Pasteur's flasks, nephron…" aria-label="Topic for a new film" maxlength="300">
+    <select id="model" aria-label="Quality"><option value="fast">Fast</option><option value="best">Best quality</option></select>
+    <button type="submit" class="go">Make film</button>
+  </form>
+</header>
+
+<section class="jobs" id="jobs" hidden></section>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button role="tab" data-tab="ready" aria-selected="true">Ready films</button>
+  <button role="tab" data-tab="11">Class 11</button>
+  <button role="tab" data-tab="12">Class 12</button>
+  <button role="tab" data-tab="history">History of science</button>
+  <button role="tab" data-tab="mine">My films <span id="mineN"></span></button>
+</nav>
+
+<main id="main"></main>
+<div id="stage"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

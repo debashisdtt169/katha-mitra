@@ -1,0 +1,63 @@
+{
+  "id": "nerve-impulse",
+  "title": "The Spark of Thought",
+  "titleEm": "Thought",
+  "kicker": "NCERT Class 11 · Chapter 18 · Neural Control and Coordination",
+  "pitch": "How a neuron fires: the resting potential, the sodium rush, the jump from node to node, and the chemical leap across the synapse.",
+  "class": 11, "chapter": 18, "mood": "electric",
+  "scenes": [
+    {
+      "hud": "The neuron", "loc": "Structure", "world": "nucleus",
+      "actors": [{ "id": "n", "type": "neuron", "params": { "fire": 0 } }],
+      "shot": { "type": "orbit", "az": 10, "el": 14, "speed": 0.4 },
+      "beats": [
+        { "h": "A neuron is built to carry a message one way.", "p": "Dendrites bring signals in to the cell body. The long axon carries them away.", "do": [{ "a": "label", "on": "n.dendrites", "text": "Dendrites" }, { "a": "label", "on": "n.cell_body", "text": "Cell body" }, { "a": "label", "on": "n.axon_terminals", "text": "Axon terminals" }] },
+        { "h": "Many axons are wrapped in myelin.", "p": "Schwann cells form this fatty sheath. The gaps between them are the nodes of Ranvier.", "do": [{ "a": "glow", "on": "n.myelin_sheath" }, { "a": "label", "on": "n.myelin_sheath", "text": "Myelin sheath" }, { "a": "label", "on": "n.node_of_ranvier", "text": "Node of Ranvier" }] }
+      ],
+      "interact": { "type": "explore", "on": "n", "hint": "Tap a part of the neuron" }
+    },
+    {
+      "hud": "At rest", "loc": "Resting membrane potential", "world": "nucleus",
+      "actors": [{ "id": "mem", "type": "membrane", "params": { "transport": "pump", "flow": 1, "particle": "orange" } }],
+      "shot": { "type": "orbit", "az": 20, "el": 20, "speed": 0.4 },
+      "beats": [
+        { "h": "At rest, the inside of the axon is negative.", "p": "The sodium–potassium pump pushes 3 Na⁺ out for every 2 K⁺ in, using ATP. The membrane is polarised at about −70 mV.", "do": [{ "a": "label", "on": "mem.pump", "text": "Na⁺–K⁺ pump" }] }
+      ]
+    },
+    {
+      "hud": "Action potential", "loc": "Depolarisation", "world": "nucleus",
+      "actors": [{ "id": "g", "type": "graph", "params": { "curve": "action_potential", "draw": 0, "marker": -1, "title": "Membrane potential", "xlabel": "Time (ms)", "ylabel": "mV", "color": "cyan" } }],
+      "shot": { "type": "still", "az": 0, "el": 2 },
+      "beats": [
+        { "h": "A stimulus opens sodium channels and Na⁺ floods in.", "p": "The inside flips to positive, about +30 mV. This is depolarisation: the action potential.", "do": [{ "a": "to", "on": "g", "params": { "draw": 0.32, "marker": 0.3 }, "dur": 3 }] },
+        { "h": "Then potassium channels open and K⁺ rushes out.", "p": "The membrane repolarises, overshoots slightly, and the pump restores the resting state.", "do": [{ "a": "to", "on": "g", "params": { "draw": 1, "marker": 0.7 }, "dur": 4 }] }
+      ]
+    },
+    {
+      "hud": "Conduction", "loc": "Saltatory conduction", "world": "nucleus",
+      "actors": [{ "id": "n", "type": "neuron", "params": { "fire": 0.6 } }],
+      "shot": { "type": "track", "az": 0, "el": 10 },
+      "beats": [
+        { "h": "In a myelinated fibre, the impulse jumps.", "p": "It leaps from one node of Ranvier to the next, so it is much faster than in a non-myelinated fibre." },
+        { "h": "Drag to send an impulse yourself.", "p": "Watch it skip across the myelin, node to node." }
+      ],
+      "interact": { "type": "slider", "on": "n", "p": "signal", "from": 0, "to": 1.1, "left": "Cell body", "right": "Terminals" }
+    },
+    {
+      "hud": "The synapse", "loc": "Chemical transmission", "world": "tissue",
+      "actors": [{ "id": "s", "type": "synapse", "params": { "release": 0 } }],
+      "shot": { "type": "orbit", "az": 15, "el": 8, "speed": 0.4 },
+      "beats": [
+        { "h": "At the end of the axon, the signal must cross a gap.", "p": "The impulse lets Ca²⁺ into the knob, and vesicles fuse with the membrane.", "do": [{ "a": "label", "on": "s.vesicles", "text": "Synaptic vesicles" }, { "a": "label", "on": "s.synaptic_cleft", "text": "Synaptic cleft" }] },
+        { "h": "Neurotransmitter floods across the cleft.", "p": "It binds receptors on the next cell, opening ion channels and starting a new impulse.", "do": [{ "a": "to", "on": "s", "params": { "release": 1 }, "dur": 4 }, { "a": "label", "on": "s.receptors", "text": "Receptors", "delay": 3 }] }
+      ],
+      "interact": { "type": "slider", "on": "s", "p": "release", "from": 0, "to": 1, "left": "Resting", "right": "Released" }
+    }
+  ],
+  "quiz": [
+    { "q": "The resting membrane potential of a neuron is about:", "options": ["+30 mV", "−70 mV", "0 mV", "−30 mV"], "answer": 1, "why": "At rest the inside is about −70 mV relative to the outside." },
+    { "q": "During depolarisation the membrane becomes permeable mainly to:", "options": ["K⁺", "Na⁺", "Cl⁻", "Ca²⁺"], "answer": 1, "why": "Voltage-gated Na⁺ channels open and Na⁺ rushes in." },
+    { "q": "Which statements are correct?", "statements": ["Impulses are faster in myelinated fibres.", "The Na⁺–K⁺ pump moves 3 Na⁺ out and 2 K⁺ in.", "Neurotransmitter release needs Ca²⁺ entry.", "Dendrites carry impulses away from the cell body."], "options": ["A, B and C only", "A and D only", "B, C and D only", "A, B, C and D"], "answer": 0, "why": "Dendrites carry impulses towards the cell body." },
+    { "q": "Match the column.", "left": ["Myelin", "Node of Ranvier", "Synaptic vesicle", "Dendrite"], "right": ["Gap in the sheath", "Stores neurotransmitter", "Insulating sheath", "Receives signals"], "options": ["A-III, B-I, C-II, D-IV", "A-I, B-III, C-II, D-IV", "A-III, B-II, C-I, D-IV", "A-IV, B-I, C-II, D-III"], "answer": 0, "why": "Myelin insulates; nodes are gaps; vesicles store transmitter; dendrites receive." }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "cell-unit-of-life",
+  "title": "Cell: The Unit of Life",
+  "titleEm": "Unit of Life",
+  "kicker": "NCERT Class 11 · Chapter 8",
+  "pitch": "From a slice of cork in 1665 to the busy city inside every cell: how we found the cell, and what lives inside it.",
+  "class": 11,
+  "chapter": 8,
+  "mood": "wonder",
+  "scenes": [
+    {
+      "hud": "1665", "loc": "London · Royal Society", "world": "study",
+      "actors": [
+        { "id": "hooke", "type": "person", "at": "left", "params": { "name": "Robert Hooke", "years": "1635–1703", "role": "Curator of experiments", "hair": "long", "outfit": "coat" } },
+        { "id": "scope", "type": "microscope", "at": "right", "params": { "style": "hooke" } }
+      ],
+      "shot": { "type": "orbit", "az": 20, "el": 10 },
+      "beats": [
+        { "h": "In 1665, Robert Hooke sliced a thin piece of cork.", "p": "He placed it under his own microscope, lit by an oil lamp." },
+        { "h": "He saw rows of tiny empty boxes.", "p": "They reminded him of the small rooms monks live in, so he called them **cells**.", "shot": { "type": "close", "on": "scope.specimen", "az": 30, "el": 25 }, "do": [{ "a": "glow", "on": "scope.specimen" }, { "a": "label", "on": "scope.specimen", "text": "Cork slice" }] }
+      ]
+    },
+    {
+      "hud": "1665", "loc": "Micrographia", "world": "study",
+      "actors": [{ "id": "book", "type": "book", "params": { "title": "Micrographia", "year": "1665", "text": "Observ. XVIII: of the schematisme or texture of cork, and of the cells and pores…", "open": 0 } }],
+      "shot": { "type": "push", "az": 0, "el": 30 },
+      "beats": [
+        { "h": "He drew what he saw in a book called *Micrographia*.", "p": "But Hooke saw only dead cell walls. The living part had dried away.", "do": [{ "a": "to", "on": "book", "params": { "open": 1 }, "dur": 3 }] }
+      ]
+    },
+    {
+      "hud": "1665–1855", "loc": "Two centuries of looking", "world": "study",
+      "actors": [{ "id": "tl", "type": "timeline", "params": { "items": ["1665: Robert Hooke names the cell", "1674: Leeuwenhoek sees living cells", "1831: Robert Brown finds the nucleus", "1838: Schleiden: plants are made of cells", "1839: Schwann: animals too", "1855: Virchow: cells come from cells"], "progress": 0, "length": 7 } }],
+      "shot": { "type": "still", "az": 0, "el": 4 },
+      "beats": [
+        { "h": "Then the microscopes got better.", "p": "Leeuwenhoek saw living cells swimming in pond water; Robert Brown found the nucleus.", "do": [{ "a": "to", "on": "tl", "params": { "progress": 0.45 }, "dur": 5 }] },
+        { "h": "In 1838 and 1839, two Germans joined the dots.", "p": "**Schleiden** (a botanist) and **Schwann** (a zoologist): every plant and animal is made of cells.", "do": [{ "a": "to", "on": "tl", "params": { "progress": 0.8 }, "dur": 4 }, { "a": "to", "on": "tl", "params": { "focus": 5 }, "dur": 0 }] },
+        { "h": "In 1855 Rudolf Virchow added the last piece.", "p": "*Omnis cellula-e cellula*: every cell comes from a cell that already existed.", "do": [{ "a": "to", "on": "tl", "params": { "progress": 1, "focus": 6 }, "dur": 3 }] }
+      ]
+    },
+    {
+      "hud": "Cell theory", "loc": "The three ideas", "world": "cell",
+      "actors": [
+        { "id": "cell", "type": "cell", "at": "left", "params": { "kind": "animal", "organelles": 0 } },
+        { "id": "card", "type": "card", "at": "right", "params": { "kicker": "Modern cell theory", "title": "Three ideas", "bullets": ["All living organisms are made of cells and their products.", "The cell is the basic unit of structure and function.", "All cells arise from pre-existing cells."], "accent": "cyan", "width": 2.8 } }
+      ],
+      "shot": { "type": "orbit", "az": 10, "el": 8 },
+      "beats": [
+        { "h": "Put together, that is the cell theory.", "p": "Schwann's idea missed how new cells form. Virchow fixed it." },
+        { "h": "A cell is the smallest thing that is truly alive.", "p": "Anything less than a cell cannot live on its own.", "do": [{ "a": "to", "on": "cell", "params": { "organelles": 1 }, "dur": 3 }, { "a": "pulse", "on": "cell" }] }
+      ]
+    },
+    {
+      "hud": "Inside", "loc": "An animal cell", "world": "cell",
+      "actors": [{ "id": "cell", "type": "cell", "params": { "kind": "animal" } }],
+      "shot": { "type": "orbit", "az": 25, "el": 15 },
+      "beats": [
+        { "h": "Open an animal cell and it is a busy city.", "p": "A thin plasma membrane wraps a jelly called cytoplasm, full of organelles.", "do": [{ "a": "to", "on": "cell", "params": { "cut": 1 }, "dur": 4 }, { "a": "label", "on": "cell.membrane", "text": "Plasma membrane" }] },
+        { "h": "The nucleus is the control centre.", "p": "It holds the DNA as chromatin, wrapped in a double envelope with pores. The nucleolus makes ribosomal RNA.", "shot": { "type": "close", "on": "cell.nucleus", "az": 30, "el": 15 }, "do": [{ "a": "glow", "on": "cell.nucleus" }, { "a": "label", "on": "cell.nucleus", "text": "Nucleus" }, { "a": "label", "on": "cell.nucleolus", "text": "Nucleolus" }] },
+        { "h": "Mitochondria are the power stations.", "p": "They burn food with oxygen to make ATP, the cell's energy currency. They even carry their own DNA.", "shot": { "type": "close", "on": "cell.mitochondria", "dist": 1.6 }, "do": [{ "a": "glow", "on": "cell.mitochondria" }, { "a": "label", "on": "cell.mitochondria", "text": "Mitochondria" }] },
+        { "h": "The ER and Golgi are the factory and the post office.", "p": "Rough ER, studded with ribosomes, makes proteins; the Golgi packs them into vesicles and ships them out.", "shot": { "type": "orbit", "az": -30, "el": 20 }, "do": [{ "a": "glow", "on": "cell.rough_er" }, { "a": "glow", "on": "cell.golgi" }, { "a": "label", "on": "cell.rough_er", "text": "Rough ER" }, { "a": "label", "on": "cell.golgi", "text": "Golgi apparatus" }] }
+      ],
+      "interact": { "type": "explore", "on": "cell", "hint": "Tap any organelle" }
+    },
+    {
+      "hud": "Plant cell", "loc": "What plants add", "world": "leaf",
+      "actors": [{ "id": "pcell", "type": "cell", "params": { "kind": "plant", "cut": 0.9 } }],
+      "shot": { "type": "orbit", "az": 30, "el": 18 },
+      "beats": [
+        { "h": "A plant cell has three extras.", "p": "A rigid **cell wall** of cellulose outside the membrane.", "do": [{ "a": "glow", "on": "pcell.cell_wall" }, { "a": "label", "on": "pcell.cell_wall", "text": "Cell wall" }] },
+        { "h": "A large central vacuole and green chloroplasts.", "p": "The vacuole, bounded by the tonoplast, keeps the cell firm. Chloroplasts make food from sunlight. Plant cells usually lack centrioles.", "do": [{ "a": "glow", "on": "pcell.vacuole" }, { "a": "glow", "on": "pcell.chloroplasts" }, { "a": "label", "on": "pcell.vacuole", "text": "Vacuole" }, { "a": "label", "on": "pcell.chloroplasts", "text": "Chloroplasts" }] }
+      ]
+    },
+    {
+      "hud": "Prokaryotes", "loc": "Life without a nucleus", "world": "pond",
+      "actors": [{ "id": "bac", "type": "bacterium", "params": { "cut": 0.5 } }],
+      "shot": { "type": "orbit", "az": 20, "el": 12 },
+      "beats": [
+        { "h": "Bacteria are simpler, older cells.", "p": "These prokaryotes have no nuclear membrane and no membrane-bound organelles." },
+        { "h": "Their DNA floats free as a nucleoid.", "p": "Extra rings called **plasmids** often carry genes for antibiotic resistance. Their ribosomes are 70S, not 80S.", "do": [{ "a": "glow", "on": "bac.nucleoid" }, { "a": "label", "on": "bac.nucleoid", "text": "Nucleoid" }, { "a": "label", "on": "bac.plasmids", "text": "Plasmids" }, { "a": "label", "on": "bac.flagellum", "text": "Flagellum" }] }
+      ]
+    },
+    {
+      "hud": "You", "loc": "Every living thing", "world": "void",
+      "actors": [{ "id": "n", "type": "number", "params": { "value": 0, "suffix": " trillion", "caption": "cells in an adult human body", "color": "cyan" } }],
+      "shot": { "type": "push", "az": 0, "el": 0 },
+      "beats": [
+        { "h": "You began as one cell.", "p": "Now you are about thirty-seven trillion, each one descended from that first cell.", "do": [{ "a": "to", "on": "n", "params": { "value": 37 }, "dur": 4 }] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "q": "Who explained that new cells arise from pre-existing cells (omnis cellula-e cellula)?", "options": ["Schleiden", "Schwann", "Rudolf Virchow", "Robert Brown"], "answer": 2, "why": "Virchow (1855) modified the cell theory: all cells arise from pre-existing cells." },
+    { "q": "Which of the following statements are correct?", "statements": ["Plant cells have a cell wall made of cellulose.", "Animal cells have a large central vacuole.", "Prokaryotes have 70S ribosomes.", "Mitochondria contain their own DNA."], "options": ["A, B and C only", "A, C and D only", "B and D only", "A, B, C and D"], "answer": 1, "why": "Animal cells lack a large central vacuole; the other three statements are true." },
+    { "q": "Match the organelle with its function.", "left": ["Rough ER", "Golgi apparatus", "Lysosome", "Nucleolus"], "right": ["Packaging of secretions", "Synthesis of rRNA", "Protein synthesis", "Intracellular digestion"], "options": ["A-III, B-I, C-IV, D-II", "A-I, B-III, C-II, D-IV", "A-III, B-IV, C-I, D-II", "A-II, B-I, C-IV, D-III"], "answer": 0, "why": "RER makes proteins, Golgi packages, lysosomes digest, the nucleolus makes rRNA." },
+    { "assertion": "Mitochondria are called semi-autonomous organelles.", "reason": "Mitochondria have their own circular DNA and 70S ribosomes.", "answer": 0, "why": "Their own DNA and ribosomes let them make some of their own proteins, which is why they are semi-autonomous." }
+  ],
+  "sources": ["NCERT Biology Class 11, Chapter 8: Cell: The Unit of Life"]
+}

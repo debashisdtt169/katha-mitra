@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katha Mitra test</title>
+<link rel="stylesheet" href="engine/player.css">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#host{position:fixed;inset:0}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head><body><div id="host"></div>
+<script type="module">
+import { createPlayer } from './engine/player.js';
+const q = new URLSearchParams(location.search), id = q.get('s') || 'cell-unit-of-life';
+const story = await fetch('../stories/builtin/' + id + '.json').then(r => r.json());
+createPlayer(document.getElementById('host'), story, { autoStart: q.has('auto'), preserve: true });
+</script></body></html>

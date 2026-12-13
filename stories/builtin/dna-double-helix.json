@@ -1,0 +1,67 @@
+{
+  "id": "dna-double-helix",
+  "title": "The Secret of Life",
+  "titleEm": "Life",
+  "kicker": "NCERT Class 12 · Chapter 5 · Molecular Basis of Inheritance",
+  "pitch": "Photo 51, a cardboard model and a 1953 pub announcement: how we found the double helix, and how it copies itself.",
+  "class": 12, "chapter": 5, "mood": "wonder",
+  "scenes": [
+    {
+      "hud": "1952", "loc": "King's College, London", "world": "lab",
+      "actors": [{ "id": "rf", "type": "person", "params": { "name": "Rosalind Franklin", "years": "1920–1958", "role": "X-ray crystallographer · Photo 51", "hair": "bun", "outfit": "modern", "color": "cyan" } }],
+      "shot": { "type": "orbit", "az": 15, "el": 8 },
+      "beats": [
+        { "h": "In 1952, Rosalind Franklin aimed X-rays at fibres of DNA.", "p": "Her famous Photo 51 showed a crisp X: the signature of a helix." },
+        { "h": "Maurice Wilkins showed the photo to James Watson.", "p": "Franklin was not asked. Her data held the key measurements of the molecule." }
+      ]
+    },
+    {
+      "hud": "1953", "loc": "Cambridge", "world": "lab",
+      "actors": [
+        { "id": "w", "type": "person", "at": "left", "params": { "name": "James Watson", "years": "b. 1928", "hair": "short", "outfit": "modern" } },
+        { "id": "c", "type": "person", "at": "right", "params": { "name": "Francis Crick", "years": "1916–2004", "hair": "short", "outfit": "coat" } },
+        { "id": "d", "type": "dna", "at": [0, 0, -1.5], "params": { "length": 3 } }
+      ],
+      "shot": { "type": "orbit", "az": 0, "el": 8 },
+      "beats": [
+        { "h": "Watson and Crick built a model from wire and cardboard.", "p": "Two chains wound around each other, the bases paired inside like the steps of a ladder." },
+        { "h": "In April 1953 they published it in a single page.", "p": "Watson, Crick and Wilkins shared the Nobel Prize in 1962. Franklin had died in 1958.", "do": [{ "a": "glow", "on": "d" }] }
+      ]
+    },
+    {
+      "hud": "Structure", "loc": "The double helix", "world": "nucleus",
+      "actors": [{ "id": "d", "type": "dna", "params": { "length": 4, "letters": true, "seq": "ATGCGTACCGATTAGC" } }],
+      "shot": { "type": "orbit", "az": 20, "el": 10, "speed": 0.6 },
+      "beats": [
+        { "h": "Two antiparallel strands, one running 5′→3′, the other 3′→5′.", "p": "Each strand is a backbone of sugar and phosphate.", "do": [{ "a": "label", "on": "d.backbone", "text": "Sugar–phosphate backbone" }] },
+        { "h": "The bases pair: A with T, G with C.", "p": "A–T by two hydrogen bonds, G–C by three. So A = T and G = C in every DNA (Chargaff's rule).", "do": [{ "a": "label", "on": "d.base_pairs", "text": "Base pairs" }, { "a": "glow", "on": "d.base_pairs" }] },
+        { "h": "One full turn is 3.4 nm, with 10 base pairs.", "p": "The distance between two base pairs is 0.34 nm. Human DNA is about 2.2 metres long in each cell." }
+      ]
+    },
+    {
+      "hud": "Replication", "loc": "Semi-conservative", "world": "nucleus",
+      "actors": [{ "id": "d", "type": "dna", "params": { "length": 4.4, "unzip": 0, "copy": 0, "spin": 0.4 } }],
+      "shot": { "type": "orbit", "az": 10, "el": 6, "speed": 0.3 },
+      "beats": [
+        { "h": "To copy itself, the helix unzips.", "p": "Helicase breaks the hydrogen bonds and opens a replication fork.", "do": [{ "a": "to", "on": "d", "params": { "unzip": 0.75 }, "dur": 5 }, { "a": "label", "on": "d.fork", "text": "Replication fork", "delay": 3 }] },
+        { "h": "Each old strand becomes a template for a new one.", "p": "DNA polymerase adds nucleotides 5′→3′: continuously on the leading strand, in Okazaki fragments on the lagging strand.", "do": [{ "a": "to", "on": "d", "params": { "copy": 1 }, "dur": 6 }] },
+        { "h": "Every new DNA keeps one old strand and one new.", "p": "Meselson and Stahl proved it in 1958 with heavy nitrogen (¹⁵N) in E. coli." }
+      ],
+      "interact": { "type": "slider", "on": "d", "p": "unzip", "from": 0, "to": 0.9, "left": "Closed", "right": "Unzipped" }
+    },
+    {
+      "hud": "The central dogma", "loc": "Information flows", "world": "nucleus",
+      "actors": [{ "id": "cd", "type": "pathway", "params": { "items": ["DNA: replication", "mRNA: transcription", "Protein: translation"], "reveal": 0 } }],
+      "shot": { "type": "still", "az": 0, "el": 2 },
+      "beats": [
+        { "h": "Crick called it the central dogma.", "p": "DNA makes RNA, and RNA makes protein. Retroviruses like HIV can run part of it backwards with reverse transcriptase.", "do": [{ "a": "to", "on": "cd", "params": { "reveal": 3 }, "dur": 4 }] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "q": "Whose X-ray diffraction data was crucial for the double helix model?", "options": ["Chargaff", "Rosalind Franklin and Maurice Wilkins", "Meselson and Stahl", "Hershey and Chase"], "answer": 1, "why": "Franklin and Wilkins produced the X-ray diffraction data." },
+    { "q": "If a DNA sample has 20% adenine, the percentage of guanine is:", "options": ["20%", "30%", "40%", "60%"], "answer": 1, "why": "A = T = 20%, so G + C = 60% and G = 30%." },
+    { "q": "Semi-conservative replication was proved by:", "options": ["Griffith", "Avery, MacLeod and McCarty", "Meselson and Stahl", "Watson and Crick"], "answer": 2, "why": "Meselson and Stahl (1958) used ¹⁵N and density gradient centrifugation." },
+    { "q": "Which statements are correct?", "statements": ["G–C pairs have three hydrogen bonds.", "The pitch of the helix is 3.4 nm.", "DNA polymerase works 3′→5′.", "Okazaki fragments form on the lagging strand."], "options": ["A, B and D only", "A and C only", "B, C and D only", "A, B, C and D"], "answer": 0, "why": "DNA polymerase synthesises only in the 5′→3′ direction." }
+  ]
+}

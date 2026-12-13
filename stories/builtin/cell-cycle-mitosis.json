@@ -1,0 +1,54 @@
+{
+  "id": "cell-cycle-mitosis",
+  "title": "One Cell Becomes Two",
+  "titleEm": "Two",
+  "kicker": "NCERT Class 11 · Chapter 10 · Cell Cycle and Cell Division",
+  "pitch": "Watch a cell copy its chromosomes, line them up, and pull them apart, so each daughter gets exactly the same set.",
+  "class": 11, "chapter": 10, "mood": "wonder",
+  "scenes": [
+    {
+      "hud": "The cell cycle", "loc": "About 24 hours in a human cell", "world": "void",
+      "actors": [{ "id": "cyc", "type": "cycle", "params": { "items": ["G1: cell grows", "S: DNA copied", "G2: prepares to divide", "M: mitosis"], "title": "Cell cycle", "speed": 0.8 } }],
+      "shot": { "type": "still", "az": 0, "el": 5 },
+      "beats": [
+        { "h": "A cell spends most of its life getting ready to divide.", "p": "This preparation, interphase, takes over 95% of the cycle. Mitosis itself lasts only about an hour." },
+        { "h": "In G1 it grows. In S phase it copies its DNA.", "p": "After S phase, DNA content doubles (2C → 4C) but the chromosome number stays the same.", "do": [{ "a": "to", "on": "cyc", "params": { "step": 2 }, "dur": 0.5 }] },
+        { "h": "G2 gets ready, then M phase divides it.", "p": "Cells that stop dividing leave G1 and rest in a quiet stage called G0.", "do": [{ "a": "to", "on": "cyc", "params": { "step": 4 }, "dur": 0.5 }] }
+      ]
+    },
+    {
+      "hud": "Mitosis", "loc": "Step by step", "world": "nucleus",
+      "actors": [{ "id": "m", "type": "mitosis", "params": { "phase": 0, "pairs": 2 } }],
+      "shot": { "type": "orbit", "az": 10, "el": 12, "speed": 0.5 },
+      "beats": [
+        { "h": "Interphase: the DNA is loose chromatin.", "p": "The nucleus is intact; the threads are too thin to count.", "do": [{ "a": "label", "on": "m.nucleus", "text": "Nucleus" }] },
+        { "h": "Prophase: the chromatin coils into chromosomes.", "p": "Each chromosome is two sister chromatids held at the centromere. The nuclear envelope and nucleolus vanish; the spindle forms.", "do": [{ "a": "to", "on": "m", "params": { "phase": 1.6 }, "dur": 5 }] },
+        { "h": "Metaphase: every chromosome lines up at the equator.", "p": "Spindle fibres attach to the kinetochores. This is the best stage to count and study chromosomes.", "do": [{ "a": "to", "on": "m", "params": { "phase": 2.4 }, "dur": 4 }, { "a": "label", "on": "m.equator", "text": "Metaphase plate", "delay": 3 }] },
+        { "h": "Anaphase: the centromeres split and chromatids race to the poles.", "p": "Each chromatid is now a chromosome in its own right.", "do": [{ "a": "to", "on": "m", "params": { "phase": 3.8 }, "dur": 4 }] },
+        { "h": "Telophase and cytokinesis: two new nuclei, then two cells.", "p": "In animal cells a furrow pinches the cell in two; in plant cells a cell plate forms from the centre outwards.", "do": [{ "a": "to", "on": "m", "params": { "phase": 5 }, "dur": 6 }] }
+      ]
+    },
+    {
+      "hud": "Your turn", "loc": "Step through mitosis", "world": "nucleus",
+      "actors": [{ "id": "m", "type": "mitosis", "params": { "phase": 0 } }],
+      "shot": { "type": "orbit", "az": -15, "el": 15, "speed": 0.3 },
+      "beats": [{ "h": "Now step through it yourself.", "p": "Drag the slider or tap to move one phase at a time." }],
+      "interact": { "type": "steps", "on": "m", "p": "phase", "count": 5, "title": "Phase", "labels": ["**Prophase**: chromosomes condense", "**Metaphase**: line up at the equator", "**Anaphase**: chromatids separate", "**Telophase**: nuclei re-form", "**Cytokinesis**: two daughter cells"] }
+    },
+    {
+      "hud": "Why it matters", "loc": "Mitosis vs meiosis", "world": "void",
+      "actors": [
+        { "id": "a", "type": "card", "at": "left", "params": { "kicker": "Mitosis", "title": "Equational", "bullets": ["2n → 2n", "Growth, repair, asexual reproduction", "Daughters identical to parent"], "accent": "cyan", "width": 2.2 } },
+        { "id": "b", "type": "card", "at": "right", "params": { "kicker": "Meiosis", "title": "Reductional", "bullets": ["2n → n (in gametes)", "Crossing over in pachytene", "Creates variation"], "accent": "magenta", "width": 2.2 } }
+      ],
+      "shot": { "type": "still", "az": 0, "el": 4 },
+      "beats": [{ "h": "Mitosis keeps the number. Meiosis halves it.", "p": "Meiosis makes gametes, so fertilisation restores the diploid number each generation." }]
+    }
+  ],
+  "quiz": [
+    { "q": "During which phase does DNA replication take place?", "options": ["G1 phase", "S phase", "G2 phase", "M phase"], "answer": 1, "why": "DNA is replicated in the S (synthesis) phase of interphase." },
+    { "q": "The best stage to count chromosomes is:", "options": ["Prophase", "Metaphase", "Anaphase", "Telophase"], "answer": 1, "why": "At metaphase the condensed chromosomes line up at the equator and are easiest to study." },
+    { "q": "Which statements about anaphase are correct?", "statements": ["Centromeres split.", "Chromatids move to opposite poles.", "The nuclear envelope re-forms.", "Chromosome number per cell doubles transiently."], "options": ["A and B only", "A, B and D only", "B and C only", "A, B, C and D"], "answer": 1, "why": "The nuclear envelope re-forms in telophase, not anaphase." },
+    { "assertion": "Cells in G0 phase are metabolically inactive.", "reason": "G0 cells have exited the cell cycle.", "answer": 3, "why": "G0 cells have left the cycle but stay metabolically active, so A is false and R is true." }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+ "id": "krebs-cycle",
+ "title": "The Wheel of Krebs",
+ "titleEm": "Krebs",
+ "kicker": "NCERT Class 11 · Chapter 12 · Respiration in Plants",
+ "pitch": "In 1937 Hans Krebs worked out a circular pathway that burns the last of the fuel. Follow pyruvate into the mitochondrion and turn the wheel step by step.",
+ "class": 11,
+ "chapter": 12,
+ "mood": "wonder",
+ "scenes": [
+  {
+   "hud": "1937",
+   "loc": "Sheffield · Hans Krebs",
+   "world": "lab",
+   "actors": [
+    {
+     "id": "hk",
+     "type": "person",
+     "at": "left",
+     "params": {
+      "name": "Hans Krebs",
+      "years": "1900–1981",
+      "role": "Worked out the citric acid cycle",
+      "hair": "short",
+      "outfit": "coat"
+     }
+    },
+    {
+     "id": "ms",
+     "type": "microscope",
+     "at": "right",
+     "params": {
+      "style": "modern",
+      "glow": 1
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "az": 15,
+    "el": 10,
+    "speed": 0.4
+   },
+   "beats": [
+    {
+     "h": "In 1937, a biochemist in Sheffield asked where the food molecules finally go.",
+     "p": "Glycolysis was known. It breaks glucose only partly, into pyruvic acid. Something else must finish the job."
+    },
+    {
+     "h": "Hans Krebs found that the answer is a circle.",
+     "p": "The last step makes back the very molecule the first step needs. He received the Nobel Prize in 1953. The pathway is called the Krebs cycle, the citric acid cycle or the TCA cycle.",
+     "do": [
+      {
+       "a": "glow",
+       "on": "hk"
+      },
+      {
+       "a": "sfx",
+       "v": "chime"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "The stage",
+   "loc": "Mitochondrial matrix",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "m",
+     "type": "mitochondrion",
+     "size": 1.2,
+     "params": {
+      "cut": 0.6,
+      "atp": 0.5
+     }
+    }
+   ],
+   "shot": {
+    "type": "orbit",
+    "on": "m",
+    "az": 10,
+    "el": 12,
+    "speed": 0.4
+   },
+   "beats": [
+    {
+     "h": "Glycolysis happens in the cytoplasm. The Krebs cycle happens inside the mitochondrion.",
+     "p": "Pyruvic acid made in the cytoplasm is transported into the mitochondrial matrix. This is aerobic respiration.",
+     "do": [
+      {
+       "a": "label",
+       "on": "m.matrix",
+       "text": "Matrix: Krebs cycle"
+      },
+      {
+       "a": "glow",
+       "on": "m.matrix"
+      }
+     ]
+    },
+    {
+     "h": "The matrix holds the enzymes. The inner membrane holds the electron transport chain.",
+     "p": "The inner membrane is folded into cristae. NADH and FADH₂ made in the matrix will later give up their electrons there.",
+     "do": [
+      {
+       "a": "label",
+       "on": "m.cristae",
+       "text": "Cristae: ETS"
+      },
+      {
+       "a": "label",
+       "on": "m.inner_membrane",
+       "text": "Inner membrane"
+      }
+     ]
+    }
+   ],
+   "interact": {
+    "type": "toggle",
+    "on": "m",
+    "p": "cut",
+    "a": 0,
+    "b": 1,
+    "left": "Whole",
+    "right": "Cut open"
+   }
+  },
+  {
+   "hud": "Link reaction",
+   "loc": "Pyruvic acid → Acetyl CoA",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "pw",
+     "type": "pathway",
+     "at": "center",
+     "params": {
+      "items": [
+       "Pyruvic acid",
+       "Acetyl CoA"
+      ],
+      "reveal": 0,
+      "step": 0,
+      "title": "Oxidative decarboxylation",
+      "color": "gold",
+      "gap": 1.8
+     }
+    },
+    {
+     "id": "c",
+     "type": "co2",
+     "at": [
+      1.6,
+      1.4,
+      0
+     ]
+    }
+   ],
+   "shot": {
+    "type": "front",
+    "on": "pw",
+    "dist": 1
+   },
+   "beats": [
+    {
+     "h": "Pyruvic acid must be changed before it can enter the cycle.",
+     "p": "It is oxidatively decarboxylated by pyruvate dehydrogenase. It needs NAD⁺, coenzyme A and Mg²⁺.",
+     "do": [
+      {
+       "a": "to",
+       "on": "pw",
+       "params": {
+        "reveal": 2
+       },
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "h": "One carbon leaves as CO₂, and NAD⁺ becomes NADH.",
+     "p": "This happens for each pyruvic acid, so a glucose molecule gives two acetyl CoA, two CO₂ and two NADH.",
+     "do": [
+      {
+       "a": "to",
+       "on": "pw",
+       "params": {
+        "step": 2
+       },
+       "dur": 1.5
+      },
+      {
+       "a": "label",
+       "on": "c",
+       "text": "CO₂ released"
+      },
+      {
+       "a": "burst",
+       "on": "c",
+       "color": "gold"
+      },
+      {
+       "a": "sfx",
+       "v": "pop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hud": "The cycle",
+   "loc": "Eight steps, one turn",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "k",
+     "type": "cycle",
+     "at": "center",
+     "params": {
+      "title": "Krebs cycle",
+      "items": [
+       "Citric acid",
+       "Isocitric acid",
+       "α-Ketoglutaric acid",
+       "Succinyl-CoA",
+       "Succinic acid",
+       "Fumaric acid",
+       "Malic acid",
+       "Oxaloacetic acid"
+      ],
+      "step": 0,
+      "speed": 0.8,
+      "radius": 1.8
+     }
+    }
+   ],
+   "shot": {
+    "type": "front",
+    "on": "k",
+    "dist": 1
+   },
+   "beats": [
+    {
+     "h": "Acetyl CoA joins oxaloacetic acid (OAA) and water to make citric acid.",
+     "p": "OAA is a 4-carbon acid. Acetyl CoA has a 2-carbon acetyl group. They combine to make 6-carbon citric acid, and CoA is released.",
+     "do": [
+      {
+       "a": "to",
+       "on": "k",
+       "params": {
+        "step": 1
+       },
+       "dur": 1.5
+      },
+      {
+       "a": "sfx",
+       "v": "click"
+      }
+     ]
+    },
+    {
+     "h": "Twice in the cycle, a carbon leaves as CO₂.",
+     "p": "Isocitric acid becomes α-ketoglutaric acid, and then succinyl-CoA. Each of these two steps releases CO₂ and makes NADH.",
+     "do": [
+      {
+       "a": "to",
+       "on": "k",
+       "params": {
+        "step": 4
+       },
+       "dur": 3
+      }
+     ]
+    },
+    {
+     "h": "Then the cycle makes ATP, FADH₂ and one more NADH.",
+     "p": "Succinyl-CoA → succinic acid makes ATP (or GTP) by substrate-level phosphorylation. Succinic acid → fumaric acid makes FADH₂. Malic acid → OAA makes NADH, and OAA is ready to start again.",
+     "do": [
+      {
+       "a": "to",
+       "on": "k",
+       "params": {
+        "step": 8
+       },
+       "dur": 4
+      },
+      {
+       "a": "sfx",
+       "v": "sparkle"
+      }
+     ]
+    }
+   ],
+   "interact": {
+    "type": "steps",
+    "on": "k",
+    "p": "step",
+    "count": 8,
+    "labels": [
+     "**Citric acid**: acetyl CoA (2C) + OAA (4C) + H₂O",
+     "**Isocitric acid**: isomer of citric acid",
+     "**α-Ketoglutaric acid**: CO₂ out, NAD⁺ → NADH",
+     "**Succinyl-CoA**: CO₂ out, NAD⁺ → NADH",
+     "**Succinic acid**: ATP (GTP) by substrate-level phosphorylation",
+     "**Fumaric acid**: FAD → FADH₂",
+     "**Malic acid**: water is added",
+     "**Oxaloacetic acid**: NAD⁺ → NADH, and the cycle restarts"
+    ]
+   }
+  },
+  {
+   "hud": "The tally",
+   "loc": "Per pyruvic acid",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "n",
+     "type": "number",
+     "at": "left",
+     "params": {
+      "value": 0,
+      "caption": "NADH per pyruvic acid (link reaction + cycle)",
+      "color": "gold"
+     }
+    },
+    {
+     "id": "a",
+     "type": "atp",
+     "at": "right",
+     "params": {
+      "split": 0
+     }
+    }
+   ],
+   "shot": {
+    "type": "front",
+    "dist": 1.1
+   },
+   "beats": [
+    {
+     "h": "One pyruvic acid, fully oxidised, gives 3 CO₂.",
+     "p": "Pyruvic acid + 4 NAD⁺ + FAD⁺ + 2 H₂O + ADP + Pi → 3 CO₂ + 4 NADH + 4 H⁺ + FADH₂ + ATP."
+    },
+    {
+     "h": "Four NADH, one FADH₂ and one ATP.",
+     "p": "Glucose gives two pyruvic acids, so the cycle with its link reaction runs twice for every glucose. Most of the energy is still held in the NADH and FADH₂.",
+     "do": [
+      {
+       "a": "to",
+       "on": "n",
+       "params": {
+        "value": 4
+       },
+       "dur": 2.5
+      },
+      {
+       "a": "to",
+       "on": "a",
+       "params": {
+        "split": 1
+       },
+       "dur": 2
+      },
+      {
+       "a": "sfx",
+       "v": "chime"
+      }
+     ]
+    }
+   ],
+   "interact": {
+    "type": "slider",
+    "on": "a",
+    "p": "split",
+    "from": 0,
+    "to": 1,
+    "left": "ATP",
+    "right": "ADP + Pi"
+   }
+  },
+  {
+   "hud": "Where next",
+   "loc": "Energy handed to the ETS",
+   "world": "cell",
+   "actors": [
+    {
+     "id": "pw2",
+     "type": "pathway",
+     "at": "front",
+     "params": {
+      "items": [
+       "Krebs cycle",
+       "NADH, FADH₂",
+       "Electron transport",
+       "O₂ → H₂O + ATP"
+      ],
+      "reveal": 0,
+      "step": 0,
+      "color": "cyan",
+      "gap": 1.2
+     }
+    },
+    {
+     "id": "m2",
+     "type": "mitochondrion",
+     "at": "back",
+     "size": 1.2,
+     "params": {
+      "cut": 0.6,
+      "atp": 1.5
+     }
+    }
+   ],
+   "shot": {
+    "type": "pull",
+    "on": "pw2",
+    "az": 0,
+    "el": 5
+   },
+   "beats": [
+    {
+     "h": "The wheel does not use oxygen itself, but it cannot run without it.",
+     "p": "NADH and FADH₂ pass their electrons to the electron transport system, which ends with oxygen. This regenerates NAD⁺ and FAD for the cycle.",
+     "do": [
+      {
+       "a": "to",
+       "on": "pw2",
+       "params": {
+        "reveal": 4
+       },
+       "dur": 4
+      },
+      {
+       "a": "to",
+       "on": "pw2",
+       "params": {
+        "step": 3
+       },
+       "dur": 4
+      }
+     ]
+    },
+    {
+     "h": "The cycle also feeds the cell's building work.",
+     "p": "Respiration is an amphibolic pathway. Fats and proteins can enter it to be broken down, and its intermediates are drawn off to make other molecules.",
+     "do": [
+      {
+       "a": "glow",
+       "on": "m2.matrix"
+      },
+      {
+       "a": "sfx",
+       "v": "swell"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The first stable product when acetyl CoA enters the Krebs cycle is formed by combining it with:",
+   "options": [
+    "Pyruvic acid",
+    "Oxaloacetic acid",
+    "Succinic acid",
+    "α-Ketoglutaric acid"
+   ],
+   "answer": 1,
+   "why": "Acetyl CoA (2C) condenses with oxaloacetic acid (4C) and water to give citric acid (6C), releasing CoA."
+  },
+  {
+   "q": "Which statements about the Krebs cycle are correct?",
+   "statements": [
+    "It takes place in the mitochondrial matrix.",
+    "Two CO₂ molecules are released in one turn of the cycle itself.",
+    "FADH₂ is formed when succinic acid changes to fumaric acid.",
+    "The first product, citric acid, is a 4-carbon compound."
+   ],
+   "options": [
+    "A, B and C only",
+    "B, C and D only",
+    "A and D only",
+    "A, B, C and D"
+   ],
+   "answer": 0,
+   "why": "Citric acid has six carbons, so D is wrong. A, B and C are correct."
+  },
+  {
+   "q": "Match the step with what it gives.",
+   "left": [
+    "A. Pyruvic acid → acetyl CoA",
+    "B. Succinyl-CoA → succinic acid",
+    "C. Succinic acid → fumaric acid",
+    "D. Malic acid → oxaloacetic acid"
+   ],
+   "right": [
+    "I. FADH₂ formed",
+    "II. Substrate-level phosphorylation",
+    "III. CO₂ and NADH formed",
+    "IV. NADH formed and OAA regenerated"
+   ],
+   "options": [
+    "A-I, B-II, C-III, D-IV",
+    "A-II, B-I, C-IV, D-III",
+    "A-III, B-II, C-I, D-IV",
+    "A-IV, B-III, C-II, D-I"
+   ],
+   "answer": 2,
+   "why": "The link reaction gives CO₂ and NADH. Succinyl-CoA → succinic acid makes ATP (GTP) by substrate-level phosphorylation. Succinic acid → fumaric acid makes FADH₂. Malic acid → OAA makes NADH and regenerates OAA."
+  },
+  {
+   "assertion": "The Krebs cycle stops when oxygen is absent, although O₂ is not used in any of its steps.",
+   "reason": "Oxygen is the final electron acceptor of the ETS, which regenerates the NAD⁺ and FAD that the cycle needs.",
+   "answer": 0,
+   "why": "Both are true, and the reason explains the assertion. Without O₂ the ETS stops, NADH and FADH₂ are not oxidised, and the cycle runs out of NAD⁺ and FAD."
+  }
+ ],
+ "sources": [
+  "NCERT Biology Class 11, Ch 12 · Respiration in Plants"
+ ],
+ "topic": "Krebs cycle",
+ "created": "2026-12-11T09:06"
+}
